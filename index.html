@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garden Café | Bronckart – Brunch latino à Liège</title>
+  <meta name="description" content="Garden Café Bronckart – Menu-brunch au twist latino, cadre élégant, jardin au calme, à deux pas de la gare des Guillemins à Liège.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    /* ========================================
+       VARIABLES & RESET
+    ======================================== */
+    :root {
+      --primary: #0c6b5f;
+      --primary-dark: #094d45;
+      --accent: #f07b7b;
+      --bg-cream: #fffdf8;
+      --bg-warm: #fff9f3;
+      --dark: #1f2933;
+      --gray: #4b5563;
+      --gray-light: #9ca3af;
+      --white: #ffffff;
+      --whatsapp: #25d366;
+      --shadow: 0 10px 40px rgba(0,0,0,0.1);
+      --shadow-lg: 0 20px 60px rgba(0,0,0,0.15);
+      --radius: 1rem;
+      --radius-lg: 1.5rem;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      line-height: 1.2;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ========================================
+       NAVBAR
+    ======================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+      padding: 1rem 0;
+    }
+
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .logo-sub {
+      font-size: 0.7rem;
+      color: var(--gray-light);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--primary);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline-dark:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    /* Mobile menu */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--dark);
+      cursor: pointer;
+    }
+
+    /* ========================================
+       HERO SLIDER
+    ======================================== */
+    .hero {
+      position: relative;
+      height: 70vh;
+      margin-top: 72px; /* navbar height */
+      overflow: hidden;
+    }
+
+    .slider {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slides {
+      display: flex;
+      height: 100%;
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Overlay sombre sur les images */
+    .slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.3) 0%,
+        rgba(0,0,0,0.5) 100%
+      );
+    }
+
+    /* Contenu hero */
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      padding: 2rem;
+    }
+
+    .hero-inner {
+      max-width: 700px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(12, 107, 95, 0.9);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-info {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      opacity: 0.9;
+      flex-wrap: wrap;
+    }
+
+    .hero-info span {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Slider controls */
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      color: var(--white);
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+    }
+
+    .slider-btn:hover {
+      background: rgba(255,255,255,0.4);
+    }
+
+    .slider-btn.prev {
+      left: 1rem;
+    }
+
+    .slider-btn.next {
+      right: 1rem;
+    }
+
+    /* Slider dots */
+    .slider-dots {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background: var(--white);
+      transform: scale(1.2);
+    }
+
+    /* ========================================
+       SECTIONS COMMUNES
+    ======================================== */
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--gray);
+      max-width: 600px;
+      margin: 0 auto 3rem;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    /* ========================================
+       ABOUT SECTION
+    ======================================== */
+    .about {
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-content p {
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-highlights {
+      border-left: 3px solid var(--primary);
+      padding-left: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .about-highlights p {
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .info-card {
+      background: var(--dark);
+      color: var(--white);
+      padding: 2rem;
+      border-radius: var(--radius-lg);
+    }
+
+    .info-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .info-item i {
+      width: 20px;
+      color: var(--accent);
+    }
+
+    .info-card a {
+      color: var(--white);
+    }
+
+    .info-card a:hover {
+      color: var(--accent);
+    }
+
+    .info-card .btn {
+      margin-top: 1.5rem;
+    }
+
+    /* ========================================
+       MENU SECTION
+    ======================================== */
+    .menu-section {
+      background: var(--bg-warm);
+    }
+
+    .menu-image {
+      max-width: 700px;
+      margin: 0 auto;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .menu-image img {
+      width: 100%;
+    }
+
+    .menu-cta {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    /* ========================================
+       REVIEWS SECTION
+    ======================================== */
+    .reviews {
+      background: var(--white);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background: var(--bg-cream);
+      padding: 2rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .review-stars {
+      color: #fbbf24;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .review-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .review-text {
+      font-size: 0.95rem;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* ========================================
+       CONTACT SECTION
+    ======================================== */
+    .contact {
+      background: linear-gradient(135deg, #0b1120 0%, #1a2332 100%);
+      color: var(--white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .contact h2 {
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-info p {
+      margin-bottom: 1rem;
+      opacity: 0.9;
+    }
+
+    .contact-links {
+      margin: 2rem 0;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .contact-link:hover {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    .contact-link i {
+      width: 20px;
+    }
+
+    .contact-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 2rem;
+      border-radius: var(--radius-lg);
+    }
+
+    .contact-card h3 {
+      color: var(--white);
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-card p {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      line-height: 1.7;
+    }
+
+    /* ========================================
+       WHATSAPP BUTTON
+    ======================================== */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 999;
+      width: 60px;
+      height: 60px;
+      background: var(--whatsapp);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1.8rem;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 30px rgba(37, 211, 102, 0.5);
+    }
+
+    /* ========================================
+       FOOTER
+    ======================================== */
+    footer {
+      background: #020617;
+      color: var(--gray-light);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--gray-light);
+    }
+
+    footer a:hover {
+      color: var(--white);
+    }
+
+    /* ========================================
+       RESPONSIVE
+    ======================================== */
+    @media (max-width: 992px) {
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .hero {
+        height: 60vh;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .hero-description {
+        font-size: 0.95rem;
+      }
+
+      .hero-info {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .slider-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="logo">
+        <span class="logo-main">Garden Café</span>
+        <span class="logo-sub">Bronckart • Liège</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">Le restaurant</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="galerie.html">Galerie</a></li>
+        <li><a href="#avis">Avis</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li>
+          <a href="https://bookings.zenchef.com/results?pid=1001&rid=373575" target="_blank" class="btn btn-primary">
+            Réserver
+          </a>
+        </li>
+      </ul>
+      <button class="menu-toggle" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO SLIDER -->
+  <section class="hero">
+    <div class="slider">
+      <div class="slides" id="slides">
+        <div class="slide"><img src="images/hero-01.png" alt="Sélection de plats brunch"></div>
+        <div class="slide"><img src="images/hero-02.png" alt="Cupcakes et pâtisseries"></div>
+        <div class="slide"><img src="images/hero-03.png" alt="Dessert caramel"></div>
+        <div class="slide"><img src="images/hero-04.png" alt="Eggs Benedict"></div>
+        <div class="slide"><img src="images/hero-05.png" alt="Brunch avec œuf"></div>
+        <div class="slide"><img src="images/hero-06.png" alt="Dessert fraises"></div>
+        <div class="slide"><img src="images/hero-07.png" alt="Table en terrasse"></div>
+        <div class="slide"><img src="images/hero-08.png" alt="Burger maison"></div>
+        <div class="slide"><img src="images/hero-09.png" alt="Brunch latino complet"></div>
+        <div class="slide"><img src="images/hero-10.png" alt="Spécial fêtes"></div>
+        <div class="slide"><img src="images/hero-11.png" alt="Tables intérieur"></div>
+        <div class="slide"><img src="images/hero-12.png" alt="Calabaza potimarron"></div>
+        <div class="slide"><img src="images/hero-13.png" alt="Décoration florale"></div>
+        <div class="slide"><img src="images/hero-14.png" alt="Salle du restaurant"></div>
+        <div class="slide"><img src="images/hero-15.jpg" alt="Jardin au calme"></div>
+        <div class="slide"><img src="images/hero-16.jpg" alt="Salle lumineuse"></div>
+      </div>
+
+      <button class="slider-btn prev" onclick="moveSlide(-1)">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button class="slider-btn next" onclick="moveSlide(1)">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <div class="slider-dots" id="dots"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-inner">
+        <div class="hero-badge">
+          <i class="fas fa-mug-hot"></i>
+          <span>Menu-brunch au twist latino • Jardin au calme</span>
+        </div>
+        <h1>Brunch latino, cadre élégant, jardin au calme.</h1>
+        <p class="hero-description">
+          À deux pas de la gare des Guillemins, le Garden Café Bronckart réinvente le brunch 
+          avec des assiettes colorées, une cuisine maison et une ambiance de vacances au soleil.
+        </p>
+        <div class="hero-buttons">
+          <a href="https://bookings.zenchef.com/results?pid=1001&rid=373575" target="_blank" class="btn btn-primary">
+            Réserver une table
+          </a>
+          <a href="#menu" class="btn btn-outline">
+            Découvrir le menu
+          </a>
+        </div>
+        <div class="hero-info">
+          <span><i class="fas fa-location-dot"></i> Place de Bronckart 10, 4000 Liège</span>
+          <span><i class="fas fa-phone"></i> <a href="tel:+32456744347" style="color: white;">0456 74 43 47</a></span>
+          <span><i class="fas fa-clock"></i> Brunch du lundi au dimanche</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content">
+          <span class="section-label">Le restaurant</span>
+          <h2 class="section-title">Un cocon fleuri pour un brunch savoureux.</h2>
+          <p>
+            Niché sur la place de Bronckart, le Garden Café 🌺 est un cocon lumineux où plantes, 
+            fleurs et vaisselle colorée créent une ambiance chaleureuse et élégante. Ici, tout est 
+            pensé pour que vous vous sentiez en vacances : musique douce, accueil souriant et 
+            service attentionné du premier café au dernier dessert.
+          </p>
+          <p>
+            En cuisine, l'équipe signe un <strong>brunch latino</strong> qui frôle la perfection : 
+            butternut rôtie, empanadas, arepas, huevos muffin, Oaxaca, mini panqueques… Des recettes 
+            inspirées de l'Amérique latine, travaillées avec des produits de saison et un vrai souci 
+            du fait maison.
+          </p>
+          <div class="about-highlights">
+            <p>✦ Menu-brunch au twist latino, servi en plusieurs services</p>
+            <p>✦ Jardin caché pour décrocher du bruit de la ville</p>
+            <p>✦ Privatisation possible pour vos événements</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <h3>Infos pratiques</h3>
+          <div class="info-item">
+            <i class="fas fa-location-dot"></i>
+            <span>Place de Bronckart 10, 4000 Liège</span>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-phone"></i>
+            <a href="tel:+32456744347">0456 74 43 47</a>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-map"></i>
+            <a href="https://maps.app.goo.gl/dnonV7sZ6idmgV6N9" target="_blank">Voir sur Google Maps</a>
+          </div>
+          <h4 style="margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1rem;">Horaires de brunch*</h4>
+          <p style="font-size: 0.9rem; opacity: 0.85; line-height: 1.6;">
+            Lundi, mardi, jeudi, vendredi : 11h00 – 15h00<br>
+            Samedi & dimanche : 11h00 – 15h00<br>
+            <em style="font-size: 0.8rem;">* Sous réserve de modification</em>
+          </p>
+          <a href="https://bookings.zenchef.com/results?pid=1001&rid=373575" target="_blank" class="btn btn-primary">
+            Réserver via Zenchef
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Le menu</span>
+        <h2 class="section-title">Starters, entrées, brunch & douceurs.</h2>
+        <p class="section-subtitle">
+          Découvrez notre sélection de starters, entrées, brunchs et gourmandises inspirés de 
+          l'Amérique latine. Une cuisine maison, colorée et généreuse, pensée pour les épicuriens.
+        </p>
+      </div>
+      <div class="menu-image">
+        <img src="menu/menu-gardencafe.jpg" alt="Menu brunch Garden Café Bronckart">
+      </div>
+      <div class="menu-cta">
+        <a href="https://bookings.zenchef.com/results?pid=1001&rid=373575" target="_blank" class="btn btn-primary">
+          Réserver votre brunch
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS SECTION -->
+  <section class="reviews" id="avis">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Ils en parlent</span>
+        <h2 class="section-title">Ce que nos clients préfèrent.</h2>
+        <p class="section-subtitle">
+          Une sélection de retours inspirés des avis Google les plus enthousiastes : 
+          cuisine maison, accueil chaleureux, cadre enchanteur et jardin au calme.
+        </p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-title">Brunch préféré à Liège</div>
+          <p class="review-text">
+            « Tout était parfait : cuisine maison pleine de saveurs, déco chaleureuse 
+            et accueil adorable. On se sent vraiment attendu et chouchouté, c'est devenu notre 
+            brunch préféré à Liège. »
+          </p>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-title">Cadre magnifique</div>
+          <p class="review-text">
+            « Cadre magnifique, service souriant et assiettes ultra gourmandes. Du 
+            petit-déjeuner classique au brunch latino, tout était délicieux jusqu'aux petites 
+            douceurs servies avec le café. »
+          </p>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-title">Comme à la maison, en mieux</div>
+          <p class="review-text">
+            « Ambiance cosy, on se sent comme à la maison mais en mieux : équipe hyper 
+            accueillante, jardin au calme et carte originale. Mention spéciale pour les empanadas. »
+          </p>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-title">Brunch qui frôle la perfection</div>
+          <p class="review-text">
+            « Brunch qui frôle la perfection : produits frais, portions généreuses, 
+            belle présentation et un mélange de saveurs d'Amérique latine qu'on ne trouve nulle 
+            part ailleurs à Liège. »
+          </p>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-title">Un petit coin de paradis</div>
+          <p class="review-text">
+            « Un petit coin de paradis sur la place de Bronckart : décor soigné, 
+            cuisine créative, options pour tous et une équipe aux petits soins. On ressort repu 
+            et détendu. »
+          </p>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-title">Une vraie découverte</div>
+          <p class="review-text">
+            « Une vraie découverte ! Le jardin est un havre de paix, les plats sont aussi 
+            beaux que bons. L'équipe est aux petits soins. On reviendra très vite ! »
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>Contact & accès</h2>
+          <p>
+            <strong>Garden Café 🌺 | Bronckart</strong><br>
+            Place de Bronckart 10, 4000 Liège, Belgique
+          </p>
+          <div class="contact-links">
+            <a href="tel:+32456744347" class="contact-link">
+              <i class="fas fa-phone"></i>
+              <span>0456 74 43 47</span>
+            </a>
+            <a href="https://wa.me/32456744347?text=Bonjour%20Garden%20Caf%C3%A9%20Bronckart%2C%20j%27aimerais%20r%C3%A9server%20une%20table." target="_blank" class="contact-link">
+              <i class="fab fa-whatsapp"></i>
+              <span>Nous écrire sur WhatsApp</span>
+            </a>
+            <a href="https://maps.app.goo.gl/dnonV7sZ6idmgV6N9" target="_blank" class="contact-link">
+              <i class="fas fa-map-location-dot"></i>
+              <span>Itinéraire Google Maps</span>
+            </a>
+          </div>
+          <div class="contact-buttons">
+            <a href="https://bookings.zenchef.com/results?pid=1001&rid=373575" target="_blank" class="btn btn-primary">
+              Réserver via Zenchef
+            </a>
+            <a href="https://www.instagram.com/gardencafe.bronckart/" target="_blank" class="btn btn-outline">
+              Suivre sur Instagram
+            </a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <h3>Venir au Garden Café</h3>
+          <p>
+            Le Garden Café se situe à quelques minutes à pied de la gare des Guillemins. 
+            Tram, bus et parkings se trouvent à proximité immédiate.
+          </p>
+          <p style="margin-top: 1rem;">
+            • Gare des Guillemins : ~8 min à pied<br>
+            • Arrêts de bus à moins de 200 m<br>
+            • Parking dans les rues adjacentes
+          </p>
+          <p style="margin-top: 1.5rem; font-size: 0.9rem;">
+            Pour toute demande de privatisation ou d'événement (anniversaire, brunch d'équipe, 
+            shooting photo…), contactez-nous par WhatsApp ou via le module de réservation Zenchef.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHATSAPP FLOATING BUTTON -->
+  <a href="https://wa.me/32456744347?text=Bonjour%20Garden%20Caf%C3%A9%20Bronckart%2C%20j%27aimerais%20r%C3%A9server%20une%20table." 
+     target="_blank" 
+     class="whatsapp-btn"
+     aria-label="Contacter sur WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>
+        © <span id="year"></span> Garden Café | Bronckart – Liège. 
+        Réservations gérées avec <a href="https://www.zenchef.com/" target="_blank">Zenchef</a>.
+      </p>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Slider
+    const slides = document.getElementById('slides');
+    const dotsContainer = document.getElementById('dots');
+    const totalSlides = 16;
+    let currentSlide = 0;
+    let autoSlideInterval;
+
+    // Create dots
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('button');
+      dot.classList.add('dot');
+      if (i === 0) dot.classList.add('active');
+      dot.onclick = () => goToSlide(i);
+      dotsContainer.appendChild(dot);
+    }
+
+    const dots = document.querySelectorAll('.dot');
+
+    function updateSlider() {
+      slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === currentSlide);
+      });
+    }
+
+    function moveSlide(direction) {
+      currentSlide += direction;
+      if (currentSlide < 0) currentSlide = totalSlides - 1;
+      if (currentSlide >= totalSlides) currentSlide = 0;
+      updateSlider();
+      resetAutoSlide();
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateSlider();
+      resetAutoSlide();
+    }
+
+    function autoSlide() {
+      autoSlideInterval = setInterval(() => {
+        currentSlide++;
+        if (currentSlide >= totalSlides) currentSlide = 0;
+        updateSlider();
+      }, 5000);
+    }
+
+    function resetAutoSlide() {
+      clearInterval(autoSlideInterval);
+      autoSlide();
+    }
+
+    // Start auto slide
+    autoSlide();
+  </script>
+
+</body>
+</html>
